@@ -26,6 +26,9 @@ window.CatalogProductModal = function CatalogProductModal({ product, partners, o
 
         // insurance details
         category: existingDetails.category || 'health',
+        // Sub-type within category (e.g. vehicle's Third Party/Comprehensive)
+        // -- optional, options depend on category (window.INSURANCE_COVERAGE_TYPES).
+        coverage_type: existingDetails.coverage_type || '',
         indicative_premium: existingDetails.indicative_premium ?? '',
         // No forced default -- a product sold in bands that are
         // themselves the period (e.g. 12/6/3-month covers) has no single
@@ -147,7 +150,18 @@ window.CatalogProductModal = function CatalogProductModal({ product, partners, o
     const [error, setError] = useState('');
 
     const handleChange = (field, value) => {
-        setFormData(prev => ({ ...prev, [field]: value }));
+        setFormData(prev => {
+            // Coverage-type options are per-category -- switching category
+            // can leave a stale value selected that isn't even in the new
+            // list (e.g. 'buildings' after switching from Home to Life).
+            if (field === 'category') {
+                const validValues = (window.INSURANCE_COVERAGE_TYPES[value] || []).map(o => o.value);
+                if (!validValues.includes(prev.coverage_type)) {
+                    return { ...prev, category: value, coverage_type: '' };
+                }
+            }
+            return { ...prev, [field]: value };
+        });
     };
 
     const updateFeature = (index, field, value) => {
@@ -238,6 +252,7 @@ window.CatalogProductModal = function CatalogProductModal({ product, partners, o
         if (formData.vertical === 'insurance') {
             return {
                 category: formData.category,
+                coverage_type: formData.coverage_type || null,
                 indicative_premium: formData.requires_quote ? null : (formData.indicative_premium === '' ? null : parseFloat(formData.indicative_premium)),
                 premium_frequency: formData.premium_frequency || null,
                 topline_figures: formData.requires_quote ? [] : figures,
@@ -842,6 +857,23 @@ window.CatalogProductModal = function CatalogProductModal({ product, partners, o
                                         ))}
                                     </select>
                                 </div>
+                                {(window.INSURANCE_COVERAGE_TYPES[formData.category] || []).length > 0 && (
+                                    <div>
+                                        <label className={labelCls}>
+                                            Coverage Type <span className="text-xs text-gray-400">(optional — powers the catalog's sub-filter)</span>
+                                        </label>
+                                        <select
+                                            value={formData.coverage_type}
+                                            onChange={(e) => handleChange('coverage_type', e.target.value)}
+                                            className={inputCls}
+                                        >
+                                            <option value="">-- None --</option>
+                                            {window.INSURANCE_COVERAGE_TYPES[formData.category].map(t => (
+                                                <option key={t.value} value={t.value}>{t.label}</option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                )}
                                 <div>
                                     <label className={labelCls}>Premium Frequency</label>
                                     <select

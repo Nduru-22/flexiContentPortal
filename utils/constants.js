@@ -175,8 +175,39 @@ window.INSURANCE_CATEGORIES = [
     { value: 'health', label: 'Health' },
     { value: 'life', label: 'Life' },
     { value: 'vehicle', label: 'Motor' },
-    { value: 'home', label: 'Home' }
+    { value: 'home', label: 'Home' },
+    { value: 'travel', label: 'Travel' }
 ];
+
+// Coverage sub-type options per category -- the catalog filter's second
+// dropdown (see insurance_browse_page.dart). Based on what Britam/GA
+// actually sell in Kenya per category; a category not listed here just
+// has no sub-type split, which is a real option (not every category
+// needs one).
+window.INSURANCE_COVERAGE_TYPES = {
+    vehicle: [
+        { value: 'third_party', label: 'Third Party Only' },
+        { value: 'third_party_fire_theft', label: 'Third Party, Fire & Theft' },
+        { value: 'comprehensive', label: 'Comprehensive' }
+    ],
+    health: [
+        { value: 'inpatient_only', label: 'Inpatient Only' },
+        { value: 'comprehensive', label: 'Comprehensive (Inpatient + Outpatient)' }
+    ],
+    life: [
+        { value: 'term', label: 'Term Life' },
+        { value: 'whole_life', label: 'Whole Life' },
+        { value: 'funeral', label: 'Funeral (Last Expense) Cover' }
+    ],
+    travel: [
+        { value: 'single_trip', label: 'Single Trip' },
+        { value: 'annual_multi_trip', label: 'Annual Multi-Trip' }
+    ],
+    home: [
+        { value: 'buildings', label: 'Buildings' },
+        { value: 'contents', label: 'Contents' }
+    ]
+};
 
 window.PREMIUM_FREQUENCIES = [
     // Not every product has a single frequency -- a product sold in
