@@ -9,12 +9,12 @@ window.Login = function Login({ onLogin }) {
     // Single-user portal -- every actual API call already authenticates
     // with a fixed Basic Auth credential (see services/api.js), so this
     // is just a local gate, not a real auth exchange. Checked against the
-    // same admin/flexiwallets2025 default userdb.py falls back to.
+    // admin password set by the owner (Dec 2026).
     const handleSubmit = (e) => {
         e.preventDefault();
         setError('');
 
-        if (username === 'admin' && password === 'flexiwallets2025') {
+        if (username === 'admin' && password === 'Admin@Flexi2025') {
             localStorage.setItem(window.STORAGE_KEYS.USERNAME, username);
             onLogin(username);
         } else {
